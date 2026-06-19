@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Flask App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <main class="glass-container">
+        <header>
+            <h1>Welcome to <span class="gradient-text">Antigravity Flask</span></h1>
+            <p class="subtitle">A stunning modern web application powered by Python.</p>
+        </header>
+
+        <div class="content">
+            <div class="card interactive">
+                <h3>System Status</h3>
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span class="status-text">All systems operational</span>
+                </div>
+            </div>
+
+            <div class="card interactive">
+                <h3>Current Time</h3>
+                <div id="time-display" class="time-display">--:--:--</div>
+            </div>
+        </div>
+
+        <button id="action-btn" class="glow-button">Interact</button>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
