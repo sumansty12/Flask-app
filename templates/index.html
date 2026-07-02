@@ -3,41 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Flask App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Flask App Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <div class="background-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-    
-    <main class="glass-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
         <header>
-            <h1>Welcome to <span class="gradient-text">Antigravity Flask</span></h1>
-            <p class="subtitle">A stunning modern web application powered by Python.</p>
+            <h1>Application Dashboard</h1>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                System Online
+            </div>
         </header>
 
-        <div class="content">
-            <div class="card interactive">
-                <h3>System Status</h3>
-                <div class="status-indicator">
-                    <span class="dot pulse"></span>
-                    <span class="status-text">All systems operational</span>
-                </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">CPU Usage</div>
+                <div class="card-value" id="cpu-val">--<span class="card-unit">%</span></div>
             </div>
-
-            <div class="card interactive">
-                <h3>Current Time</h3>
-                <div id="time-display" class="time-display">--:--:--</div>
+            <div class="card">
+                <div class="card-title">Memory Usage</div>
+                <div class="card-value" id="mem-val">--<span class="card-unit">%</span></div>
+            </div>
+            <div class="card">
+                <div class="card-title">Network I/O</div>
+                <div class="card-value" id="net-val">--<span class="card-unit">MB/s</span></div>
             </div>
         </div>
 
-        <button id="action-btn" class="glow-button">Interact</button>
-    </main>
+        <div class="server-info">
+            <div class="info-item">
+                <span class="info-label">Operating System</span>
+                <span class="info-value">{{ info.os }} {{ info.release }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Python Version</span>
+                <span class="info-value">{{ info.python_version }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Server Uptime</span>
+                <span class="info-value">{{ info.uptime }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Environment</span>
+                <span class="info-value">AWS ECS Fargate</span>
+            </div>
+        </div>
+    </div>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        async function fetchStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                document.getElementById('cpu-val').innerHTML = `${data.cpu}<span class="card-unit">%</span>`;
+                document.getElementById('mem-val').innerHTML = `${data.memory}<span class="card-unit">%</span>`;
+                document.getElementById('net-val').innerHTML = `${data.network}<span class="card-unit">MB/s</span>`;
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        }
+
+        // Fetch immediately, then every 3 seconds
+        fetchStats();
+        setInterval(fetchStats, 3000);
+    </script>
 </body>
 </html>
